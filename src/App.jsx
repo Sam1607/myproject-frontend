@@ -9,7 +9,7 @@ function App() {
 
    const fetchData = async () => {
      try {
-       const res = await axios.get("http://localhost:5000/api/v1/users");
+       const res = await axios.get("http://13.211.37.30:5000/api/v1/users");
        setData(res.data.data); 
      } catch (err) {
        console.error("API Error:", err);
@@ -24,7 +24,7 @@ function App() {
   const handleSubmit = (e) => {
       e.preventDefault();
 
-    axios.post("http://localhost:5000/api/v1/users/create", {
+    axios.post("http://13.211.37.30:5000/api/v1/users/create", {
       name:name,
       email:email
     }
@@ -35,14 +35,14 @@ function App() {
   }
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:5000/api/v1/users/deleteuser/${id}`).then((res) => {
+    axios.delete(`http://13.211.37.30:5000/api/v1/users/deleteuser/${id}`).then((res) => {
       console.log(res.data);
     })
       fetchData();
   }
 
   const handleEdit = () => {
-     axios.put(`http://localhost:5000/api/v1/users/edituser/:${id}`, {
+     axios.put(`http://13.211.37.30:5000/api/v1/users/edituser/:${id}`, {
       name:name,
       email:email
     }).then((res) => {
